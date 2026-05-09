@@ -1,1 +1,734 @@
-<h1>Hello </h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himanshu Raval | ASP.NET Developer & Epicor Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090c12;--bg2:#0d1018;--bg3:#131720;--sf:#181d28;
+  --b:rgba(255,255,255,.07);--b2:rgba(255,255,255,.12);
+  --a:#00d4ff;--a2:#7c3aed;--a3:#f59e0b;--a4:#10b981;
+  --t:#e8eaf2;--m:#5a6278;--l:#8b92a8;
+  --g1:linear-gradient(135deg,#00d4ff,#7c3aed);
+  --g2:linear-gradient(135deg,#f59e0b,#ef4444);
+  --g3:linear-gradient(135deg,#10b981,#00d4ff);
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--t);overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:8px;height:8px;background:var(--a);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:screen}
+.cring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(0,212,255,.35);border-radius:50%;pointer-events:none;z-index:9998;transition:all .12s ease}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:998;opacity:.6}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.1rem 4rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(22px);background:rgba(9,12,18,.82);border-bottom:1px solid var(--b);transition:all .3s}
+.nlogo{font-family:var(--fd);font-size:1.25rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--t)}
+.nlogo em{font-style:normal;color:var(--a)}
+.nlinks{display:flex;gap:2.2rem;list-style:none}
+.nlinks a{font-family:var(--fm);font-size:.72rem;color:var(--m);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nlinks a:hover{color:var(--a)}
+.ncta{font-family:var(--fm);font-size:.72rem;padding:.48rem 1.1rem;border:1px solid var(--a);color:var(--a);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;background:transparent}
+.ncta:hover{background:var(--a);color:var(--bg)}
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 4rem 4rem}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,black 30%,transparent 100%)}
+.orb1{position:absolute;width:640px;height:640px;background:radial-gradient(circle,rgba(124,58,237,.13) 0%,transparent 70%);top:-80px;right:-160px;border-radius:50%;animation:orb 9s ease-in-out infinite}
+.orb2{position:absolute;width:480px;height:480px;background:radial-gradient(circle,rgba(0,212,255,.09) 0%,transparent 70%);bottom:-40px;left:-80px;border-radius:50%;animation:orb 11s ease-in-out infinite reverse}
+@keyframes orb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+.hcontent{position:relative;z-index:2;max-width:860px}
+.hbadge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.7rem;color:var(--a);border:1px solid rgba(0,212,255,.22);padding:.38rem .9rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.8rem;background:rgba(0,212,255,.05);animation:fu .7s ease both}
+.hbadge::before{content:'';width:6px;height:6px;background:var(--a);border-radius:50%;animation:bl 2s infinite}
+@keyframes bl{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hname{font-family:var(--fd);font-size:clamp(3.2rem,8vw,6.8rem);font-weight:800;line-height:.93;letter-spacing:-.035em;margin-bottom:.9rem;animation:fu .7s .08s ease both}
+.hname .gr{display:block;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hroles{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem;animation:fu .7s .15s ease both}
+.rp{font-family:var(--fm);font-size:.72rem;padding:.4rem 1rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid}
+.rp1{color:#00d4ff;border-color:rgba(0,212,255,.35);background:rgba(0,212,255,.07)}
+.rp2{color:#a78bfa;border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.07)}
+.htag{font-size:1.08rem;color:var(--l);max-width:560px;line-height:1.75;font-weight:300;margin-bottom:2.4rem;animation:fu .7s .22s ease both}
+.hstats{display:flex;gap:2.8rem;margin-bottom:2.8rem;animation:fu .7s .3s ease both;flex-wrap:wrap}
+.sn{font-family:var(--fd);font-size:2rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.sl{font-family:var(--fm);font-size:.62rem;color:var(--m);letter-spacing:.08em;text-transform:uppercase;margin-top:.15rem}
+.hacts{display:flex;gap:.9rem;animation:fu .7s .38s ease both}
+.bp{font-family:var(--fm);font-size:.75rem;padding:.82rem 1.9rem;background:var(--g1);color:#fff;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:all .3s}
+.bp:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,212,255,.28)}
+.bs{font-family:var(--fm);font-size:.75rem;padding:.82rem 1.9rem;background:transparent;color:var(--t);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--b2);transition:all .3s}
+.bs:hover{border-color:rgba(255,255,255,.28);background:var(--sf);transform:translateY(-2px)}
+.hchips{position:absolute;right:4rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.7rem;z-index:2;animation:fu .7s .46s ease both}
+.chip{font-family:var(--fm);font-size:.65rem;padding:.38rem .8rem;background:var(--sf);border:1px solid var(--b);color:var(--m);letter-spacing:.05em;animation:cf 4.5s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.6s;margin-left:.8rem}
+.chip:nth-child(3){animation-delay:1.2s}
+.chip:nth-child(4){animation-delay:1.8s;margin-left:.5rem}
+.chip:nth-child(5){animation-delay:2.4s}
+.chip:nth-child(6){animation-delay:3s;margin-left:.4rem}
+.hl{border-color:rgba(0,212,255,.28);color:var(--a);background:rgba(0,212,255,.06)}
+.hl2{border-color:rgba(124,58,237,.28);color:#a78bfa;background:rgba(124,58,237,.06)}
+@keyframes cf{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+/* SHARED */
+section{padding:5.5rem 4rem}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--b),transparent);margin:0 4rem}
+.sl2{font-family:var(--fm);font-size:.68rem;color:var(--a);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.7rem}
+.st{font-family:var(--fd);font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.9rem}
+.sd{color:var(--l);font-size:.96rem;line-height:1.72;font-weight:300;max-width:480px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.2rem;gap:2rem}
+.rev{opacity:0;transform:translateY(26px);transition:all .65s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+/* SPECIALISATION */
+#spec{background:var(--bg2);padding:4.5rem 4rem}
+.spwrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--b)}
+.spc{background:var(--bg2);padding:2.8rem;position:relative;overflow:hidden;transition:background .3s}
+.spc:hover{background:var(--sf)}
+.spc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.spc.s1::before{background:var(--g1)}
+.spc.s2::before{background:linear-gradient(135deg,#a78bfa,var(--a2))}
+.spnum{font-family:var(--fd);font-size:4rem;font-weight:800;opacity:.06;position:absolute;top:1.2rem;right:1.8rem;line-height:1}
+.spicon{font-size:2.2rem;margin-bottom:1.2rem}
+.sptitle{font-family:var(--fd);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem}
+.spsub{font-family:var(--fm);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2rem}
+.s1 .spsub{color:var(--a)}.s2 .spsub{color:#a78bfa}
+.spdesc{font-size:.9rem;color:var(--l);line-height:1.72;font-weight:300;margin-bottom:1.5rem}
+.sppills{display:flex;flex-wrap:wrap;gap:.45rem}
+.sppill{font-family:var(--fm);font-size:.64rem;padding:.28rem .65rem;background:var(--bg3);border:1px solid var(--b);color:var(--l)}
+/* ABOUT */
+#about{background:var(--bg)}
+.agrid{display:grid;grid-template-columns:1.05fr 1fr;gap:5rem;align-items:start}
+.atxt{color:var(--l);font-size:.97rem;line-height:1.8;font-weight:300;margin-top:1.4rem}
+.atxt+.atxt{margin-top:.9rem}
+.ahls{margin-top:2.2rem;display:flex;flex-direction:column;gap:.9rem}
+.hli{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;background:var(--sf);border:1px solid var(--b);border-left:3px solid var(--a)}
+.hli.p{border-left-color:#a78bfa}.hli.o{border-left-color:var(--a3)}
+.hicon{font-size:1.1rem;flex-shrink:0}
+.htxt{font-size:.84rem;color:var(--l)}.htxt strong{color:var(--t);font-weight:500}
+.ibs{display:flex;flex-direction:column;gap:1.3rem;margin-top:5rem}
+.ib{padding:1.4rem 1.5rem;background:var(--sf);border:1px solid var(--b);position:relative;overflow:hidden;transition:border-color .3s}
+.ib:hover{border-color:rgba(0,212,255,.18)}
+.ib::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g1);opacity:0;transition:opacity .3s}
+.ib:hover::before{opacity:1}
+.ibt{font-family:var(--fm);font-size:.63rem;color:var(--a);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.65rem}
+.ibb{font-size:.87rem;color:var(--l);line-height:1.6}
+/* SKILLS */
+#skills{background:var(--bg2)}
+.skgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--b)}
+.skcat{background:var(--bg2);padding:2rem;transition:background .25s}
+.skcat:hover{background:var(--sf)}
+.skicon{font-size:1.4rem;margin-bottom:.8rem}
+.sktit{font-family:var(--fd);font-size:.98rem;font-weight:700;margin-bottom:.3rem}
+.sksub{font-family:var(--fm);font-size:.63rem;color:var(--m);margin-bottom:1.1rem}
+.sktags{display:flex;flex-wrap:wrap;gap:.42rem}
+.tag{font-family:var(--fm);font-size:.63rem;padding:.26rem .62rem;border:1px solid var(--b);color:var(--l);background:var(--bg3);transition:all .2s}
+.tag:hover,.tag.c{border-color:rgba(0,212,255,.28);color:var(--a);background:rgba(0,212,255,.06)}
+.tag.a3{border-color:rgba(245,158,11,.28);color:var(--a3);background:rgba(245,158,11,.06)}
+.tag.p{border-color:rgba(124,58,237,.28);color:#a78bfa;background:rgba(124,58,237,.06)}
+.tag.g{border-color:rgba(16,185,129,.28);color:var(--a4);background:rgba(16,185,129,.06)}
+/* EXP */
+#experience{background:var(--bg)}
+.tl{display:flex;flex-direction:column;position:relative}
+.tl::before{content:'';position:absolute;left:14px;top:20px;bottom:24px;width:1px;background:linear-gradient(to bottom,var(--a),rgba(124,58,237,.4),transparent)}
+.ti{display:grid;grid-template-columns:28px 1fr;gap:1.8rem;padding-bottom:2.8rem}
+.tdot{width:28px;height:28px;border:2px solid var(--a);border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px;position:relative;z-index:2}
+.tdot::after{content:'';width:10px;height:10px;background:var(--a);border-radius:50%}
+.tdot.p{border-color:#a78bfa}.tdot.p::after{background:#a78bfa}
+.tdot.o{border-color:var(--a3)}.tdot.o::after{background:var(--a3)}
+.tbody{padding:1.5rem 1.8rem;background:var(--sf);border:1px solid var(--b);position:relative;overflow:hidden}
+.tbody::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g1)}
+.tbody.p::before{background:linear-gradient(to bottom,#a78bfa,var(--a2))}
+.tbody.o::before{background:var(--g2)}
+.thdr{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;margin-bottom:.4rem;flex-wrap:wrap}
+.trole{font-family:var(--fd);font-size:1.12rem;font-weight:700;letter-spacing:-.02em}
+.tper{font-family:var(--fm);font-size:.62rem;padding:.28rem .65rem;background:var(--bg);border:1px solid var(--b);color:var(--m);letter-spacing:.07em;white-space:nowrap}
+.tco{font-family:var(--fm);font-size:.78rem;color:var(--a);margin-bottom:.9rem}
+.tco.p{color:#a78bfa}.tco.o{color:var(--a3)}
+.tpts{list-style:none;display:flex;flex-direction:column;gap:.38rem}
+.tpts li{font-size:.85rem;color:var(--l);line-height:1.6;padding-left:1.1rem;position:relative}
+.tpts li::before{content:'→';position:absolute;left:0;color:var(--a);font-size:.72rem;top:.05rem}
+.tetags{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.9rem}
+.etag{font-family:var(--fm);font-size:.58rem;padding:.18rem .5rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.15);color:var(--a);letter-spacing:.04em}
+/* OVERSEAS */
+.ovcards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.ovc{padding:2rem;background:var(--sf);border:1px solid var(--b);position:relative;overflow:hidden;transition:all .3s}
+.ovc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.ovc.ie::before{background:linear-gradient(90deg,#169b62,#fff,#ff883e)}
+.ovc.uk::before{background:linear-gradient(90deg,#012169,#c8102e,#fff)}
+.ovc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.ovf{font-size:1.8rem;margin-bottom:.8rem}
+.ovcountry{font-family:var(--fd);font-size:1.25rem;font-weight:700;margin-bottom:.2rem}
+.ovv{font-family:var(--fm);font-size:.62rem;color:var(--a);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem}
+.ovtxt{font-size:.83rem;color:var(--l);line-height:1.6;margin-bottom:.9rem}
+.ovcls{display:flex;flex-wrap:wrap;gap:.38rem}
+.ovcl{font-family:var(--fm);font-size:.6rem;padding:.18rem .55rem;background:var(--bg);border:1px solid var(--b);color:var(--m)}
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.frow{display:flex;gap:.45rem;margin-bottom:2.4rem;flex-wrap:wrap}
+.fbtn{font-family:var(--fm);font-size:.65rem;padding:.42rem .9rem;background:transparent;border:1px solid var(--b);color:var(--m);cursor:pointer;letter-spacing:.07em;text-transform:uppercase;transition:all .2s}
+.fbtn.on,.fbtn:hover{border-color:var(--a);color:var(--a);background:rgba(0,212,255,.06)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--b)}
+.pcard{background:var(--bg2);padding:1.8rem;transition:background .25s;position:relative;overflow:hidden}
+.pcard:hover{background:var(--sf)}
+.pcard[data-cat="epicor"] .pcat{color:var(--a);border-color:rgba(0,212,255,.28);background:rgba(0,212,255,.06)}
+.pcard[data-cat="web"] .pcat{color:#a78bfa;border-color:rgba(124,58,237,.28);background:rgba(124,58,237,.06)}
+.pcard[data-cat="api"] .pcat{color:var(--a4);border-color:rgba(16,185,129,.28);background:rgba(16,185,129,.06)}
+.pcat{font-family:var(--fm);font-size:.58rem;padding:.2rem .55rem;border:1px solid var(--b);color:var(--m);letter-spacing:.07em;text-transform:uppercase;display:inline-block;margin-bottom:.9rem;transition:all .3s}
+.pnum{font-family:var(--fm);font-size:.6rem;color:var(--m);letter-spacing:.1em;margin-bottom:.5rem}
+.ptit{font-family:var(--fd);font-size:1rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
+.pdesc{font-size:.8rem;color:var(--m);line-height:1.58;margin-bottom:1rem}
+.pstack{display:flex;flex-wrap:wrap;gap:.32rem}
+.ptag{font-family:var(--fm);font-size:.58rem;padding:.18rem .48rem;background:var(--bg3);border:1px solid var(--b);color:var(--m)}
+.pcard.hidden{display:none}
+/* MARQUEE */
+#clients{background:var(--sf);padding:2.8rem 0}
+.mwrap{overflow:hidden;padding:.8rem 0}
+.mtrack{display:flex;gap:0;animation:mq 28s linear infinite;width:max-content}
+.cli{font-family:var(--fd);font-size:.98rem;font-weight:700;color:var(--m);letter-spacing:-.015em;padding:.4rem 2rem;border-right:1px solid var(--b);flex-shrink:0;transition:color .25s;cursor:default}
+.cli:hover{color:var(--t)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* EDUCATION */
+#education{background:var(--bg)}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.ecard{padding:1.5rem;background:var(--sf);border:1px solid var(--b);transition:all .3s}
+.ecard:hover{border-color:rgba(0,212,255,.2);transform:translateY(-3px)}
+.eicon{font-size:1.4rem;margin-bottom:.7rem}
+.edeg{font-family:var(--fd);font-size:.95rem;font-weight:700;margin-bottom:.25rem}
+.einst{font-family:var(--fm);font-size:.65rem;color:var(--a);letter-spacing:.05em;margin-bottom:.4rem}
+.enote{font-size:.75rem;color:var(--m)}
+/* CONTACT */
+#contact{background:var(--bg2);position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 75% 50%,rgba(0,212,255,.05) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 25% 50%,rgba(124,58,237,.05) 0%,transparent 70%)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;position:relative;z-index:2}
+.cbig{font-family:var(--fd);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.3rem}
+.cbig span{background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cdesc{font-size:.95rem;color:var(--l);line-height:1.72;font-weight:300;margin-bottom:2.2rem}
+.clinks{display:flex;flex-direction:column;gap:.9rem}
+.clink{display:flex;align-items:center;gap:.9rem;padding:.95rem 1.1rem;background:var(--sf);border:1px solid var(--b);text-decoration:none;transition:all .3s}
+.clink:hover{border-color:rgba(0,212,255,.28);transform:translateX(4px)}
+.cico{width:34px;height:34px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.18);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.clbl{font-family:var(--fm);font-size:.6rem;color:var(--m);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem}
+.cval{font-size:.86rem;color:var(--t)}
+.fgrp{margin-bottom:1.1rem}
+.flbl{font-family:var(--fm);font-size:.62rem;color:var(--m);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.45rem}
+.finp,.ftxt{width:100%;padding:.82rem .95rem;background:var(--sf);border:1px solid var(--b);color:var(--t);font-family:var(--fb);font-size:.86rem;outline:none;transition:border-color .2s;resize:none}
+.finp:focus,.ftxt:focus{border-color:rgba(0,212,255,.38)}
+.finp::placeholder,.ftxt::placeholder{color:var(--m)}
+.ftxt{height:115px}
+.fsub{width:100%;padding:.88rem;background:var(--g1);color:#fff;border:none;font-family:var(--fm);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.fsub:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,212,255,.22)}
+/* FOOTER */
+footer{background:var(--bg);padding:1.8rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--b);flex-wrap:wrap;gap:1rem}
+.flogo{font-family:var(--fd);font-size:.98rem;font-weight:800;letter-spacing:-.02em}
+.flogo em{font-style:normal;color:var(--a)}
+.fcopy{font-family:var(--fm);font-size:.6rem;color:var(--m);letter-spacing:.05em}
+.ftop{font-family:var(--fm);font-size:.6rem;color:var(--a);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:opacity .2s}
+.ftop:hover{opacity:.65}
+/* PROGRESS */
+.pbar{position:fixed;top:0;left:0;height:2px;background:var(--g1);z-index:600;transition:width .1s linear;width:0}
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav,.#spec,section{padding:1.1rem 2rem}
+  section{padding:4.5rem 2rem}
+  #spec{padding:4.5rem 2rem}
+  .div{margin:0 2rem}
+  #hero{padding:8rem 2rem 4rem}
+  footer{padding:1.8rem 2rem}
+  .skgrid,.pgrid,.spwrap{grid-template-columns:1fr 1fr}
+  .agrid,.cgrid{grid-template-columns:1fr;gap:2.5rem}
+  .hchips,.ovcards,.egrid{display:none}
+  .ovcards{display:flex;flex-direction:column}
+  .egrid{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nlinks{display:none}
+  .hchips{display:none}
+  .skgrid,.pgrid,.spwrap,.egrid{grid-template-columns:1fr}
+  .hstats{gap:1.4rem;flex-wrap:wrap}
+  .hacts{flex-direction:column}
+  .sh{flex-direction:column;align-items:flex-start}
+  .ovcards{display:flex;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar"></div>
+<div class="cursor" id="cur"></div>
+<div class="cring" id="cring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nlogo" href="#">H<em>.</em>Raval</a>
+  <ul class="nlinks">
+    <li><a href="#spec">Expertise</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:himanshuraval91@gmail.com" class="ncta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hgrid"></div>
+  <div class="orb1"></div>
+  <div class="orb2"></div>
+  <div class="hcontent">
+    <div class="hbadge">Open to consulting &amp; dev projects</div>
+    <h1 class="hname">Himanshu<br><span class="gr">Raval</span></h1>
+    <div class="hroles">
+      <span class="rp rp1">⚙️ &nbsp;Epicor / Kinetic Consultant</span>
+      <span class="rp rp2">🖥️ &nbsp;ASP.NET C# Developer</span>
+    </div>
+    <p class="htag">13+ years delivering ERP solutions and enterprise web applications for global clients across India, Ireland &amp; the UK — I bridge the gap between complex business processes and technology.</p>
+    <div class="hstats">
+      <div><div class="sn">13+</div><div class="sl">Years Exp.</div></div>
+      <div><div class="sn">20+</div><div class="sl">Projects</div></div>
+      <div><div class="sn">3</div><div class="sl">Countries</div></div>
+      <div><div class="sn">15+</div><div class="sl">Major Clients</div></div>
+    </div>
+    <div class="hacts">
+      <a href="#projects" class="bp">View Projects</a>
+      <a href="#contact" class="bs">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hchips">
+    <div class="chip hl">Epicor / Kinetic</div>
+    <div class="chip hl2">ASP.NET · C# · MVC</div>
+    <div class="chip hl">BPM · BAQ · Functions</div>
+    <div class="chip">Angular · TypeScript</div>
+    <div class="chip hl">SQL Server · SSRS</div>
+    <div class="chip hl2">REST APIs · Integrations</div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- DUAL SPECIALISATION -->
+<section id="spec" style="background:var(--bg2);padding:4.5rem 4rem">
+  <div class="rev" style="margin-bottom:2.8rem">
+    <div class="sl2">// Dual Expertise</div>
+    <h2 class="st">Two Specialisations.<br>One Expert.</h2>
+  </div>
+  <div class="spwrap rev">
+    <div class="spc s1">
+      <div class="spnum">01</div>
+      <div class="spicon">⚙️</div>
+      <div class="sptitle">Epicor / Kinetic<br>Technical Consultant</div>
+      <div class="spsub">ERP Customisation &amp; Integration</div>
+      <p class="spdesc">Deep expertise in the entire Epicor/Kinetic ecosystem — from screen customisations and Kinetic App Studio layers to complex BPM workflows, BAQ dashboards, and two-way system integrations with Salesforce, IFS, and EDI. Delivered onsite ERP training and go-live support for manufacturers across Ireland and the UK.</p>
+      <div class="sppills">
+        <span class="sppill">Kinetic App Studio</span><span class="sppill">Method &amp; Data BPMs</span>
+        <span class="sppill">BAQ / Updatable BAQ</span><span class="sppill">Epicor Functions</span>
+        <span class="sppill">SSRS / BAQ Reports</span><span class="sppill">REST / API Integrations</span>
+        <span class="sppill">BPA Codeless</span><span class="sppill">Environment Setup</span><span class="sppill">Technical Training</span>
+      </div>
+    </div>
+    <div class="spc s2">
+      <div class="spnum">02</div>
+      <div class="spicon">🖥️</div>
+      <div class="sptitle">ASP.NET C#<br>Web Developer</div>
+      <div class="spsub">Full-Stack Web Applications</div>
+      <p class="spdesc">Extensive hands-on experience building enterprise-grade web applications using ASP.NET, C#, MVC, and Web API. From multi-tenant customer portals and ERP systems to e-commerce platforms and ticketing systems — architecting and developing scalable solutions with clean, maintainable code and robust SQL Server data layers.</p>
+      <div class="sppills">
+        <span class="sppill">ASP.NET / C#</span><span class="sppill">MVC Architecture</span>
+        <span class="sppill">Web API (RESTful)</span><span class="sppill">Entity Framework</span>
+        <span class="sppill">SQL Server</span><span class="sppill">Angular / TypeScript</span>
+        <span class="sppill">Bootstrap / jQuery</span><span class="sppill">Crystal Reports / SSRS</span><span class="sppill">Firebase / NoSQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="agrid">
+    <div class="rev">
+      <div class="sl2">// About Me</div>
+      <h2 class="st">Bridging ERP &amp;<br>Web Development</h2>
+      <p class="atxt">I am an Epicor/Kinetic Technical Consultant and ASP.NET C# Web Developer based in Ahmedabad, India, with 13+ years delivering technology solutions for manufacturing and service organisations worldwide.</p>
+      <p class="atxt">My dual specialisation means I handle the full picture — customising complex ERP workflows in Epicor/Kinetic while also building the web applications, APIs, and integrations that connect those systems to the wider business ecosystem.</p>
+      <p class="atxt">From training client teams onsite in Ireland to leading multi-module development projects in the UK, I bring deep technical expertise and the communication skills to work effectively with global stakeholders at every level.</p>
+      <div class="ahls">
+        <div class="hli"><div class="hicon">🇮🇪</div><div class="htxt"><strong>Ireland (×2):</strong> Onsite Epicor training &amp; dev at Merlyn Showers &amp; Cruinn Diagnostics</div></div>
+        <div class="hli p"><div class="hicon">🇬🇧</div><div class="htxt"><strong>UK (×3 · 6 months):</strong> Lead Developer at Epicor Software — Helpdesk, Sales, Logistics modules</div></div>
+        <div class="hli o"><div class="hicon">🇮🇳</div><div class="htxt"><strong>Currently:</strong> Technical Consultant at Aspera Solutions, Ahmedabad</div></div>
+      </div>
+    </div>
+    <div class="rev" style="transition-delay:.18s">
+      <div class="ibs">
+        <div class="ib"><div class="ibt">// Primary Specialisations</div><div class="ibb">Epicor / Kinetic ERP Consultant &nbsp;·&nbsp; ASP.NET C# Web Developer</div></div>
+        <div class="ib"><div class="ibt">// Current Role</div><div class="ibb"><strong style="color:var(--t)">Technical Consultant · Aspera Solutions</strong><br><span style="color:var(--m);font-size:.8rem">September 2021 – Present</span></div></div>
+        <div class="ib"><div class="ibt">// Location</div><div class="ibb">Ahmedabad, Gujarat, India — 380050<br><span style="color:var(--m);font-size:.8rem">Open to remote &amp; onsite global engagements</span></div></div>
+        <div class="ib"><div class="ibt">// Contact</div><div class="ibb">+91 81285 87600 &nbsp;·&nbsp; himanshuraval91@gmail.com</div></div>
+        <div class="ib"><div class="ibt">// Languages</div><div class="ibb">English &nbsp;·&nbsp; Hindi &nbsp;·&nbsp; Gujarati</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sh rev">
+    <div><div class="sl2">// Tech Stack</div><h2 class="st">Skills &amp; Technologies</h2></div>
+    <p class="sd">A comprehensive skill set spanning ERP platforms, backend development, frontend frameworks, data reporting, and system integrations.</p>
+  </div>
+  <div class="skgrid rev">
+    <div class="skcat">
+      <div class="skicon">⚙️</div>
+      <div class="sktit">Epicor / Kinetic ERP</div>
+      <div class="sksub">// Core Platform Expertise</div>
+      <div class="sktags">
+        <span class="tag c">Epicor ERP</span><span class="tag c">Kinetic</span>
+        <span class="tag c">Method BPM</span><span class="tag c">Data BPM</span>
+        <span class="tag c">BAQ</span><span class="tag c">Updatable BAQ</span>
+        <span class="tag c">Epicor Functions</span><span class="tag c">Kinetic App Studio</span>
+        <span class="tag c">BPA Codeless</span><span class="tag c">Dashboards</span>
+        <span class="tag">Screen Customisation</span><span class="tag">UD Tables</span>
+      </div>
+    </div>
+    <div class="skcat">
+      <div class="skicon">🖥️</div>
+      <div class="sktit">ASP.NET · C# · Backend</div>
+      <div class="sksub">// Primary Dev Stack</div>
+      <div class="sktags">
+        <span class="tag a3">ASP.NET</span><span class="tag a3">C#</span>
+        <span class="tag a3">MVC</span><span class="tag a3">Web API (REST)</span>
+        <span class="tag a3">Entity Framework</span><span class="tag a3">ADO.NET</span>
+        <span class="tag a3">SQL Server</span><span class="tag a3">Stored Procedures</span>
+        <span class="tag">Node.js</span><span class="tag">Windows Services</span>
+      </div>
+    </div>
+    <div class="skcat">
+      <div class="skicon">🎨</div>
+      <div class="sktit">Frontend &amp; UI</div>
+      <div class="sksub">// Client-Side Technologies</div>
+      <div class="sktags">
+        <span class="tag p">Angular</span><span class="tag p">TypeScript</span>
+        <span class="tag p">JavaScript</span><span class="tag p">jQuery / Ajax</span>
+        <span class="tag p">HTML5 / CSS3</span><span class="tag p">Bootstrap</span>
+        <span class="tag p">JSON</span><span class="tag">Flutter / Dart</span>
+        <span class="tag">Responsive Design</span>
+      </div>
+    </div>
+    <div class="skcat">
+      <div class="skicon">📊</div>
+      <div class="sktit">Data &amp; Reporting</div>
+      <div class="sksub">// Analytics &amp; Docs</div>
+      <div class="sktags">
+        <span class="tag c">SSRS</span><span class="tag c">BAQ Reports</span>
+        <span class="tag c">Crystal Reports</span><span class="tag c">SQL Server</span>
+        <span class="tag c">Custom Dashboards</span>
+        <span class="tag">NoSQL</span><span class="tag">Firebase</span>
+        <span class="tag">Business Documents</span>
+      </div>
+    </div>
+    <div class="skcat">
+      <div class="skicon">🔗</div>
+      <div class="sktit">Integrations &amp; APIs</div>
+      <div class="sksub">// Connected Systems</div>
+      <div class="sktags">
+        <span class="tag g">Salesforce</span><span class="tag g">IFS</span>
+        <span class="tag g">EDI</span><span class="tag g">REST APIs</span>
+        <span class="tag g">Customer Portals</span>
+        <span class="tag">Job Scheduling</span><span class="tag">Approval Workflows</span>
+        <span class="tag">Epicor REST BAQ</span>
+      </div>
+    </div>
+    <div class="skcat">
+      <div class="skicon">🛠️</div>
+      <div class="sktit">Tools &amp; Platforms</div>
+      <div class="sksub">// DevOps, CMS &amp; PM</div>
+      <div class="sktags">
+        <span class="tag p">GitHub</span><span class="tag p">Jira</span>
+        <span class="tag p">Asana</span><span class="tag p">Umbraco CMS</span>
+        <span class="tag p">SharePoint</span><span class="tag">Heroku</span>
+        <span class="tag">XL Connect</span><span class="tag">Fastclose</span>
+        <span class="tag">EWA / Task Agent</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--bg2)">
+  <div class="sh rev">
+    <div><div class="sl2">// Career Journey</div><h2 class="st">Work Experience</h2></div>
+    <p class="sd">13+ years of progressive roles — from field engineering to senior ERP consultancy and full-stack development leadership.</p>
+  </div>
+  <div class="tl">
+    <div class="ti rev">
+      <div class="tdot"></div>
+      <div class="tbody">
+        <div class="thdr"><div class="trole">Technical Consultant</div><div class="tper">Sep 2021 – Present</div></div>
+        <div class="tco">Aspera Solutions</div>
+        <ul class="tpts">
+          <li>Deliver Epicor/Kinetic customisations, BPMs, BAQs, and Functions for global manufacturing and service clients.</li>
+          <li>Design Kinetic App Studio layers with business rules, validations, and automated workflows.</li>
+          <li>Build two-way integrations with Salesforce, IFS, EDI, and external portals via REST/BAQ APIs.</li>
+          <li>Conduct technical training sessions — train-the-trainer &amp; end-user — across UK, India, and Ireland.</li>
+          <li>Create SSRS, BAQ reports, Crystal reports, and custom business documents for finance, logistics, and production.</li>
+          <li>Install and configure Epicor/Kinetic on-premise environments including SQL Server, Task Agent, and EWA.</li>
+        </ul>
+        <div class="tetags"><span class="etag">Epicor Kinetic</span><span class="etag">BPM</span><span class="etag">BAQ</span><span class="etag">SSRS</span><span class="etag">REST API</span><span class="etag">Salesforce</span><span class="etag">Training</span></div>
+      </div>
+    </div>
+    <div class="ti rev">
+      <div class="tdot p"></div>
+      <div class="tbody p">
+        <div class="thdr"><div class="trole">Assistant Manager — Software Department</div><div class="tper">Jun 2012 – Sep 2021</div></div>
+        <div class="tco p">Solid Systems Global</div>
+        <ul class="tpts">
+          <li>Led development of Hoverfly — a full-scale multi-module ERP (Logistics, CRM, HR, Helpdesk, Partner Management) using ASP.NET C# MVC.</li>
+          <li>Selected as Lead Developer for Epicor Software UK — built Helpdesk, Sales, Logistics, Supply Chain modules over 3 visits totalling 6 months onsite.</li>
+          <li>Developed RESTful Web APIs for real-time data exchange between in-house ERP and customer-facing portals.</li>
+          <li>Built and deployed 5+ branded multi-tenant customer portals (Hammer, TeamKCI, Solarflare, Arrow, Portal).</li>
+          <li>Delivered Digi-Munshi Payroll, Online Loan System, Phoenix Ticketing, CRM, Survey, and Interview systems.</li>
+        </ul>
+        <div class="tetags" style="--a:rgba(167,139,250,1)">
+          <span class="etag" style="background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2);color:#a78bfa">ASP.NET C#</span>
+          <span class="etag" style="background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2);color:#a78bfa">MVC</span>
+          <span class="etag" style="background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2);color:#a78bfa">Web API</span>
+          <span class="etag" style="background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2);color:#a78bfa">SQL Server</span>
+          <span class="etag" style="background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2);color:#a78bfa">Epicor UK</span>
+        </div>
+      </div>
+    </div>
+    <div class="ti rev">
+      <div class="tdot o"></div>
+      <div class="tbody o">
+        <div class="thdr"><div class="trole">Field Engineer</div><div class="tper">Mar 2011 – May 2012</div></div>
+        <div class="tco o">SVS Technologies</div>
+        <ul class="tpts">
+          <li>Provided onsite technical support and field service engineering for client infrastructure.</li>
+          <li>Gained foundational experience in hardware/software troubleshooting and client-facing technical delivery.</li>
+        </ul>
+        <div class="tetags"><span class="etag" style="background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:var(--a3)">Field Service</span><span class="etag" style="background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:var(--a3)">Technical Support</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:3.5rem" class="rev">
+    <div class="sl2">// International Engagements</div>
+    <h3 style="font-family:var(--fd);font-size:1.55rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.4rem">Overseas Projects</h3>
+    <p style="color:var(--m);font-size:.84rem;margin-bottom:1.4rem">Onsite technical delivery across Ireland and the United Kingdom</p>
+    <div class="ovcards">
+      <div class="ovc ie">
+        <div class="ovf">🇮🇪</div>
+        <div class="ovcountry">Ireland</div>
+        <div class="ovv">2 visits · Epicor / Kinetic Onsite</div>
+        <p class="ovtxt">Delivered hands-on technical training, customisation enhancements, and Epicor solution development at customer sites. Worked with client teams to gather requirements and design practical ERP workflows.</p>
+        <div class="ovcls"><span class="ovcl">Merlyn Showers</span><span class="ovcl">Cruinn Diagnostics</span></div>
+      </div>
+      <div class="ovc uk">
+        <div class="ovf">🇬🇧</div>
+        <div class="ovcountry">United Kingdom</div>
+        <div class="ovv">3 visits · 6 months total · Lead Developer</div>
+        <p class="ovtxt">Selected as Lead Developer for Epicor Software UK. Built and customised modules for Helpdesk, Sales, Logistics, Supply Chain, and Partner Management. Trained staff across UK, India &amp; Dubai.</p>
+        <div class="ovcls"><span class="ovcl">Epicor Software UK</span><span class="ovcl">Multi-region Staff Training</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- CLIENTS MARQUEE -->
+<section id="clients" style="padding:2.8rem 0;background:var(--sf)">
+  <div style="padding:0 4rem;margin-bottom:1.4rem" class="rev">
+    <div class="sl2">// Trusted By Global Clients</div>
+  </div>
+  <div class="mwrap">
+    <div class="mtrack" id="mtrack">
+      <span class="cli">Merlyn Showers</span><span class="cli">Cruinn Diagnostics</span>
+      <span class="cli">Galco</span><span class="cli">Moffett Automation</span>
+      <span class="cli">Carroll Joinery</span><span class="cli">Hilson</span>
+      <span class="cli">Fleetwood</span><span class="cli">Cubis</span>
+      <span class="cli">Huhtamaki</span><span class="cli">WD-40</span>
+      <span class="cli">Lakeland Dairies</span><span class="cli">Clwyd Compounders</span>
+      <span class="cli">Whale Tankers</span><span class="cli">Epicor Software UK</span>
+      <span class="cli">Solid Systems Global</span><span class="cli">Aspera Solutions</span>
+      <span class="cli">Merlyn Showers</span><span class="cli">Cruinn Diagnostics</span>
+      <span class="cli">Galco</span><span class="cli">Moffett Automation</span>
+      <span class="cli">Carroll Joinery</span><span class="cli">Hilson</span>
+      <span class="cli">Fleetwood</span><span class="cli">Cubis</span>
+      <span class="cli">Huhtamaki</span><span class="cli">WD-40</span>
+      <span class="cli">Lakeland Dairies</span><span class="cli">Clwyd Compounders</span>
+      <span class="cli">Whale Tankers</span><span class="cli">Epicor Software UK</span>
+      <span class="cli">Solid Systems Global</span><span class="cli">Aspera Solutions</span>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sh rev">
+    <div><div class="sl2">// Project Portfolio</div><h2 class="st">Selected Projects</h2></div>
+    <p class="sd">A mix of Epicor ERP implementations and full-stack ASP.NET web applications delivered for clients across multiple industries and countries.</p>
+  </div>
+  <div class="frow rev">
+    <button class="fbtn on" data-f="all">All Projects</button>
+    <button class="fbtn" data-f="epicor">Epicor / ERP</button>
+    <button class="fbtn" data-f="web">ASP.NET / Web</button>
+    <button class="fbtn" data-f="api">API / Integration</button>
+  </div>
+  <div class="pgrid rev">
+    <div class="pcard" data-cat="epicor">
+      <div class="pcat">Epicor / ERP</div>
+      <div class="pnum">01</div>
+      <div class="ptit">Epicor Kinetic — Multi-Client ERP</div>
+      <p class="pdesc">Full-cycle Epicor/Kinetic development covering BPMs, BAQs, Functions, Kinetic App Studio layers, SSRS reports, and Salesforce/IFS integrations for 15+ global manufacturing clients.</p>
+      <div class="pstack"><span class="ptag">Kinetic</span><span class="ptag">BPM</span><span class="ptag">BAQ</span><span class="ptag">SSRS</span><span class="ptag">REST API</span></div>
+    </div>
+    <div class="pcard" data-cat="web">
+      <div class="pcat">ASP.NET / Web</div>
+      <div class="pnum">02</div>
+      <div class="ptit">Hoverfly — Enterprise ERP System</div>
+      <p class="pdesc">Full-scale multi-module ERP covering Logistics, CRM, HR, Helpdesk, Planning, and Partner Management with real-time customer portal integration via REST APIs.</p>
+      <div class="pstack"><span class="ptag">ASP.NET</span><span class="ptag">C#</span><span class="ptag">MVC</span><span class="ptag">EF</span><span class="ptag">SSRS</span><span class="ptag">Bootstrap</span></div>
+    </div>
+    <div class="pcard" data-cat="web">
+      <div class="pcat">ASP.NET / Web</div>
+      <div class="pnum">03</div>
+      <div class="ptit">Digi-Munshi — Payroll &amp; HR System</div>
+      <p class="pdesc">Accounting and HR package with employee payroll management, document storage, leave management, holiday tracking, and self-service pay-slip access. Built solo end-to-end.</p>
+      <div class="pstack"><span class="ptag">ASP.NET</span><span class="ptag">C#</span><span class="ptag">MVC</span><span class="ptag">SQL Server</span><span class="ptag">Crystal Reports</span></div>
+    </div>
+    <div class="pcard" data-cat="web">
+      <div class="pcat">ASP.NET / Web</div>
+      <div class="pnum">04</div>
+      <div class="ptit">Online Loan Management System</div>
+      <p class="pdesc">UK loan processing platform with agent lead management, admin dashboards, customer portal, loan status tracking, document uploads, and encrypted data storage for a UK-based client.</p>
+      <div class="pstack"><span class="ptag">ASP.NET</span><span class="ptag">C#</span><span class="ptag">MVC</span><span class="ptag">SQL Server</span><span class="ptag">EF</span></div>
+    </div>
+    <div class="pcard" data-cat="api">
+      <div class="pcat">API / Integration</div>
+      <div class="pnum">05</div>
+      <div class="ptit">Customer Portal REST Web APIs</div>
+      <p class="pdesc">RESTful Web APIs exposing ERP data to external systems — real-time Helpdesk service cases, asset/contact data, and live stock information for customer portal integration.</p>
+      <div class="pstack"><span class="ptag">ASP.NET</span><span class="ptag">C#</span><span class="ptag">Web API</span><span class="ptag">SQL Server</span><span class="ptag">REST</span></div>
+    </div>
+    <div class="pcard" data-cat="epicor">
+      <div class="pcat">Epicor / ERP</div>
+      <div class="pnum">06</div>
+      <div class="ptit">Epicor UK — Lead Developer</div>
+      <p class="pdesc">Selected as Lead Developer for Epicor Software UK. Customised existing systems and built Helpdesk, Sales, Logistics, Supply Chain, and Partner Management modules. Trained staff in 3 countries.</p>
+      <div class="pstack"><span class="ptag">Epicor</span><span class="ptag">C#</span><span class="ptag">Customisation</span><span class="ptag">Training</span></div>
+    </div>
+    <div class="pcard" data-cat="web">
+      <div class="pcat">ASP.NET / Web</div>
+      <div class="pnum">07</div>
+      <div class="ptit">Phoenix — Service &amp; Ticketing System</div>
+      <p class="pdesc">Service management system with ticketing, contract modules, logistics tracking, and reporting dashboards. Built end-to-end as a complete business operations tool.</p>
+      <div class="pstack"><span class="ptag">ASP.NET</span><span class="ptag">C#</span><span class="ptag">SQL Server</span><span class="ptag">Bootstrap</span></div>
+    </div>
+    <div class="pcard" data-cat="web">
+      <div class="pcat">Angular / Web</div>
+      <div class="pnum">08</div>
+      <div class="ptit">The Magic Sponge — E-Commerce</div>
+      <p class="pdesc">UK-based e-commerce platform for paintings and frames with PayPal payment gateway, product catalogue management, and order processing.</p>
+      <div class="pstack"><span class="ptag">Angular</span><span class="ptag">Node.js</span><span class="ptag">SQL Server</span><span class="ptag">Bootstrap</span><span class="ptag">PayPal</span></div>
+    </div>
+    <div class="pcard" data-cat="web">
+      <div class="pcat">ASP.NET / Web</div>
+      <div class="pnum">09</div>
+      <div class="ptit">Multi-Tenant Customer Portals</div>
+      <p class="pdesc">Reusable multi-tenant portal architecture deployed for 5+ clients covering Contracts, Logistics, Services, and Documents modules with role-based access (Admin / Reseller / End User).</p>
+      <div class="pstack"><span class="ptag">ASP.NET</span><span class="ptag">C#</span><span class="ptag">SQL Server</span><span class="ptag">Multi-tenant</span></div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sh rev">
+    <div><div class="sl2">// Education &amp; Training</div><h2 class="st">Academic Background</h2></div>
+  </div>
+  <div class="egrid rev">
+    <div class="ecard"><div class="eicon">🎓</div><div class="edeg">Master of Computer Applications</div><div class="einst">IGNOU</div><div class="enote">Postgraduate — Computer Science</div></div>
+    <div class="ecard"><div class="eicon">🎓</div><div class="edeg">Bachelor in Computer Application</div><div class="einst">IGNOU</div><div class="enote">Undergraduate — Computing</div></div>
+    <div class="ecard"><div class="eicon">💻</div><div class="edeg">C# and ASP.NET Course</div><div class="einst">Aptech</div><div class="enote">Professional certification</div></div>
+    <div class="ecard"><div class="eicon">📜</div><div class="edeg">Certificate in Computing</div><div class="einst">IGNOU</div><div class="enote">Foundation computing skills</div></div>
+    <div class="ecard"><div class="eicon">🏫</div><div class="edeg">HSC</div><div class="einst">Higher Secondary Certificate</div><div class="enote">Science stream</div></div>
+    <div class="ecard"><div class="eicon">🏫</div><div class="edeg">SSC</div><div class="einst">Secondary School Certificate</div><div class="enote">Foundation schooling</div></div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cgrid">
+    <div class="rev">
+      <div class="sl2">// Get In Touch</div>
+      <h2 class="cbig">Let's Build<br><span>Something Great</span></h2>
+      <p class="cdesc">Whether you need Epicor/Kinetic ERP expertise, a robust ASP.NET C# web application, or end-to-end system integrations — I'm available for consulting, development projects, and technical training engagements worldwide.</p>
+      <div class="clinks">
+        <a href="mailto:himanshuraval91@gmail.com" class="clink"><div class="cico">✉️</div><div><div class="clbl">Email</div><div class="cval">himanshuraval91@gmail.com</div></div></a>
+        <a href="tel:+918128587600" class="clink"><div class="cico">📱</div><div><div class="clbl">Phone / WhatsApp</div><div class="cval">+91 81285 87600</div></div></a>
+        <a href="#" class="clink"><div class="cico">📍</div><div><div class="clbl">Location</div><div class="cval">Ahmedabad, Gujarat, India</div></div></a>
+        <a href="https://himanshuraval.com" target="_blank" class="clink"><div class="cico">🌐</div><div><div class="clbl">Website</div><div class="cval">himanshuraval.com</div></div></a>
+      </div>
+    </div>
+    <div class="rev" style="transition-delay:.18s">
+      <div style="margin-top:4.5rem">
+        <div class="fgrp"><label class="flbl">Your Name</label><input class="finp" type="text" placeholder="John Smith"></div>
+        <div class="fgrp"><label class="flbl">Email Address</label><input class="finp" type="email" placeholder="john@company.com"></div>
+        <div class="fgrp"><label class="flbl">Subject</label><input class="finp" type="text" placeholder="Epicor Consultation / ASP.NET Project"></div>
+        <div class="fgrp"><label class="flbl">Message</label><textarea class="ftxt" placeholder="Tell me about your project or requirements..."></textarea></div>
+        <button class="fsub" id="fsbtn">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">H<em>.</em>Raval</div>
+  <div class="fcopy">© 2026 Himanshu Raval · Epicor Consultant &amp; ASP.NET C# Developer · Ahmedabad, India</div>
+  <a href="#hero" class="ftop">↑ Back to Top</a>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),cr=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-4+'px';cur.style.top=my-4+'px'});
+(function animCr(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx-17+'px';cr.style.top=ry-17+'px';requestAnimationFrame(animCr)})();
+document.querySelectorAll('a,button,.pcard,.spc,.ovc,.ecard').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';cr.style.transform='scale(1.4)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';cr.style.transform='scale(1)'});
+});
+
+// Progress bar
+const pb=document.getElementById('pbar');
+window.addEventListener('scroll',()=>{
+  pb.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  document.getElementById('nav').style.boxShadow=window.scrollY>60?'0 4px 30px rgba(0,0,0,.4)':'none';
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Project filter
+document.querySelectorAll('.fbtn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+    this.classList.add('on');
+    const f=this.dataset.f;
+    document.querySelectorAll('.pcard').forEach(c=>{
+      c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f);
+    });
+  });
+});
+
+// Contact form
+document.getElementById('fsbtn').addEventListener('click',function(){
+  this.textContent='Message Sent ✓';
+  this.style.background='linear-gradient(135deg,#10b981,#00d4ff)';
+  this.disabled=true;
+});
+</script>
+</body>
+</html>
